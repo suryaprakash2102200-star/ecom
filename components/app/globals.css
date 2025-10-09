@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-neutral-50 to-primary-50 text-neutral-900;
+    line-height: 1.6;
+  }
+
+  h1 { 
+    @apply text-4xl md:text-5xl font-bold text-neutral-900 leading-tight;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  h2 { 
+    @apply text-3xl md:text-4xl font-bold text-neutral-900 leading-tight;
+  }
+  
+  h3 { 
+    @apply text-2xl md:text-3xl font-semibold text-neutral-800 leading-tight;
+  }
+  
+  h4 { 
+    @apply text-xl md:text-2xl font-semibold text-neutral-800 leading-tight;
+  }
+  
+  p { 
+    @apply text-base text-neutral-700 leading-relaxed;
+  }
+  
+  a { 
+    @apply text-primary-600 hover:text-primary-700 transition-all duration-200;
+  }
+  
+  /* Healthcare-specific typography */
+  .healthcare-title {
+    @apply text-5xl md:text-6xl font-bold text-transparent bg-clip-text;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #15803d 100%);
+  }
+  
+  .wellness-subtitle {
+    @apply text-xl md:text-2xl text-neutral-600 font-medium;
+  }
+}
+
+@layer components {
+  /* Modern Healthcare Buttons */
+  .btn-primary {
+    @apply bg-healthcare-gradient hover:shadow-glow text-white font-semibold py-3 px-6 rounded-2xl transition-all duration-300 transform hover:-translate-y-0.5 hover:scale-105;
+  }
+  
+  .btn-secondary {
+    @apply bg-white hover:bg-neutral-50 text-neutral-800 font-semibold py-3 px-6 rounded-2xl border border-neutral-200 hover:border-primary-300 transition-all duration-300 shadow-card hover:shadow-card-hover;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-primary-500 text-primary-600 hover:bg-primary-500 hover:text-white font-semibold py-3 px-6 rounded-2xl transition-all duration-300 hover:shadow-glow;
+  }
+  
+  .btn-wellness {
+    @apply bg-wellness-gradient hover:shadow-glow-secondary text-white font-semibold py-3 px-6 rounded-2xl transition-all duration-300 transform hover:-translate-y-0.5;
+  }
+  
+  /* Modern Healthcare Cards */
+  .card {
+    @apply bg-white rounded-3xl shadow-card border border-neutral-100 p-6 hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1;
+  }
+  
+  .card-wellness {
+    @apply bg-gradient-to-br from-white to-primary-50 rounded-3xl shadow-card-lg border border-primary-100 p-8 hover:shadow-glow transition-all duration-300;
+  }
+  
+  .card-feature {
+    @apply bg-white rounded-2xl shadow-card border border-neutral-100 p-6 text-center hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1;
+  }
+  
+  /* Form Elements */
+  .input-field {
+    @apply w-full px-4 py-3 border-2 border-neutral-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-primary-100 focus:border-primary-500 placeholder-neutral-400 transition-all duration-200 bg-white;
+  }
+  
+  .input-field:focus {
+    @apply shadow-glow;
+  }
+  
+  .label {
+    @apply block text-sm font-semibold text-neutral-700 mb-2;
+  }
+  
+  .error-message {
+    @apply text-danger-600 text-sm mt-2 font-medium;
+  }
+  
+  .success-message {
+    @apply text-success-600 text-sm mt-2 font-medium;
+  }
+  
+  /* Healthcare-specific components */
+  .healthcare-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-primary-100 text-primary-800;
+  }
+  
+  .wellness-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-secondary-100 text-secondary-800;
+  }
+  
+  .feature-icon {
+    @apply w-16 h-16 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center text-white shadow-lg;
+  }
+  
+  .wellness-icon {
+    @apply w-16 h-16 bg-gradient-to-br from-secondary-500 to-secondary-600 rounded-2xl flex items-center justify-center text-white shadow-lg;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Loading spinner */
+.spinner {
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #3498db;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive design helpers */
+@media (max-width: 640px) {
+  .mobile-hidden {
+    display: none;
+  }
+}
+
+@media (min-width: 641px) {
+  .desktop-hidden {
+    display: none;
+  }
+}
